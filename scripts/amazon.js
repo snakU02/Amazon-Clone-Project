@@ -41,7 +41,7 @@ products.forEach((product) => {
 
         <div class="product-spacer"></div>
 
-        <div class="added-to-cart">
+        <div class="added-to-cart js-added-${product.id}">
           <img src="images/icons/checkmark.png">
           Added
         </div>
@@ -56,6 +56,7 @@ products.forEach((product) => {
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 //use the query selectorAll so i would work to all the products object/data
 const addCart = document.querySelectorAll('.js-add-to-cart');
+let addedMessageTimer = {};
 
 addCart.forEach((button) => {
   button.addEventListener('click', () => {
@@ -84,6 +85,18 @@ addCart.forEach((button) => {
       cartQuantity += item.quantity;
     });
     document.querySelector('.js-cart-quantity').textContent = cartQuantity;
+
+    // show the message
+    document.querySelector(`.js-added-${productId}`).classList.add('added-text');
+
+    // cancel any previous timer/ Clear old timeout before setting new one
+    clearTimeout(addedMessageTimer[productId]);
+
+    // start a new timer (2 seconds)
+    addedMessageTimer[productId] = setTimeout(() => {
+      document.querySelector(`.js-added-${productId}`).classList.remove('added-text');
+    }, 2000);
+
 
     console.log(cartQuantity);
     console.log(cart);
