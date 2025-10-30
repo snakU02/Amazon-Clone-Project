@@ -1,4 +1,5 @@
-export let cart = [{
+//json parse to convert string to an array
+export let cart = JSON.parse(localStorage.getItem('cart')) || [{ //empty array for fallback/default
     productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     quantity: 5
 }, {
@@ -6,6 +7,11 @@ export let cart = [{
     quantity: 1
 }];
 
+
+
+function saveToStorage() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
 
 
 export function addToCart(selectedQuantity, productId) {
@@ -25,6 +31,8 @@ export function addToCart(selectedQuantity, productId) {
             quantity: selectedQuantity
         });
     }
+    //need save to localstorage whenever i add product to cart
+    saveToStorage();
 }
 
 export function removeFromCart(productId) {
@@ -35,4 +43,6 @@ export function removeFromCart(productId) {
             newCart.push(cartItem);
     });
     cart = newCart;
+    //need save to localstorage whenever i delete product to cart
+    saveToStorage();
 }
