@@ -1,4 +1,4 @@
-import { cart, addToCart } from '../data/cart.js'
+import { cart, addToCart } from '../data/cart.js';
 import { products } from '../data/products.js';
 
 let productsHTML = '';
@@ -50,7 +50,7 @@ products.forEach((product) => {
         data-product-id="${product.id}">
           Add to Cart
         </button>
-      </div>`
+      </div>`;
 });
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
