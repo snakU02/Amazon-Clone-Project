@@ -86,7 +86,9 @@ function addedHiddenText(productId) {
 
 addCart.forEach((button) => {
   button.addEventListener('click', () => {
-    const productId = button.dataset.productId;
+    //dataset is use to acces the data attributes that is set to button in html-class.
+    const productId = button.dataset.productId; //productId - from the cart
+
     const selectElement = document.querySelector(`.js-quantity-selector-${productId}`);
     const selectedQuantity = Number(selectElement.value);
 
