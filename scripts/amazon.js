@@ -54,6 +54,7 @@ products.forEach((product) => {
       </div>`;
 });
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
+updateCartQuantity();
 
 //use the query selectorAll so i would work to all the products object/data
 const addCart = document.querySelectorAll('.js-add-to-cart');
@@ -62,11 +63,16 @@ const addCart = document.querySelectorAll('.js-add-to-cart');
 let addedMessageTimer = {};
 
 function updateCartQuantity() {
+  const jsCartQuantity = document.querySelector('.js-cart-quantity');
   let cartQuantity = 0;
   cart.forEach((cartItem) => {
     cartQuantity += cartItem.quantity;
   });
-  document.querySelector('.js-cart-quantity').textContent = cartQuantity;
+  if (cartQuantity === 0) {
+    jsCartQuantity.textContent = '';
+  } else {
+    jsCartQuantity.textContent = cartQuantity;
+  }
   console.log(cartQuantity);
 }
 
