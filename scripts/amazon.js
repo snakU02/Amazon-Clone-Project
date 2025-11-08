@@ -1,4 +1,4 @@
-import { cart, addToCart } from '../data/cart.js';
+import { cart, addToCart, calculateCartQuantity } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
@@ -63,17 +63,13 @@ const addCart = document.querySelectorAll('.js-add-to-cart');
 let addedMessageTimer = {};
 
 function updateCartQuantity() {
-  const jsCartQuantity = document.querySelector('.js-cart-quantity');
-  let cartQuantity = 0;
-  cart.forEach((cartItem) => {
-    cartQuantity += cartItem.quantity;
-  });
+  const amazonQuantity = document.querySelector('.js-cart-quantity');
+  const cartQuantity = calculateCartQuantity();
   if (cartQuantity === 0) {
-    jsCartQuantity.textContent = '';
+    amazonQuantity.textContent = '';
   } else {
-    jsCartQuantity.textContent = cartQuantity;
+    amazonQuantity.textContent = cartQuantity;
   }
-  console.log(cartQuantity);
 }
 
 function addedHiddenText(productId) {

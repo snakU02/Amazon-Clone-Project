@@ -46,3 +46,15 @@ export function removeFromCart(productId) {
     //need save to localstorage whenever i delete product to cart
     saveToStorage();
 }
+
+export function calculateCartQuantity() {
+    let cartQuantity = 0;
+    cart.forEach((cartItem) => {
+        cartQuantity += cartItem.quantity;
+    });
+    if (cartQuantity === 0) {
+        return 0;
+    } else {
+        return cartQuantity;
+    }
+}
