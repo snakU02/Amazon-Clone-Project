@@ -58,3 +58,31 @@ export function calculateCartQuantity() {
         return cartQuantity;
     }
 }
+
+export function updateQuantity(productId, newQuantity) {
+    cart.forEach((cartItem) => {
+        if (productId === cartItem.productId) {
+            cartItem.quantity = newQuantity;
+        }
+    });
+    console.log(cart);
+    saveToStorage();
+}
+
+/*
+export function updateQuantity(productId, newQuantity) {
+    let matchingItem;
+
+    cart.forEach((cartItem) => {
+        if (productId === cartItem.productId) {
+            matchingItem = cartItem;
+        }
+    });
+
+    matchingItem.quantity = newQuantity;
+    console.log(cart);
+    saveToStorage();
+}
+*/
+
+
