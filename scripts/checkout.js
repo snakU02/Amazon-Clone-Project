@@ -37,9 +37,11 @@ cart.forEach((cartItem) => {
                 <span>
                   Quantity: <span class="quantity-label">${cartItem.quantity}</span>
                 </span>
-                <span class="update-quantity-link link-primary">
+                <span class="update-quantity-link link-primary js-update-link" data-product-id="${matchingProduct.id}">
                   Update
                 </span>
+                <input class="quantity-input js-quantity-input"></input>
+                <span class="save-quantity-link link-primary js-save-link" data-product-id="${matchingProduct.id}">Save</span>
                 <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
                   Delete
                 </span>
@@ -91,7 +93,7 @@ document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 
 document.querySelectorAll('.js-delete-link').forEach((linkButton) => {
   linkButton.addEventListener('click', () => {
-    const productId = linkButton.dataset.productId; //productId - from the cart
+    const productId = linkButton.dataset.productId; //productId - comes from the HTML element’s data-product-id attribute
 
     //remove from the cart when clicking delete button.
     removeFromCart(productId);
@@ -101,6 +103,25 @@ document.querySelectorAll('.js-delete-link').forEach((linkButton) => {
     container.remove();
 
     updateCartQuantity();
+  });
+});
+
+document.querySelectorAll('.js-update-link').forEach((updateBtn) => {
+  updateBtn.addEventListener('click', () => {
+    const productId = updateBtn.dataset.productId;
+    console.log(productId);
+
+    const container = document.querySelector(`.js-cart-item-container-${productId}`);
+    container.classList.add('is-editing-quantity');
+  });
+});
+
+document.querySelectorAll('.js-save-link').forEach((saveBtn) => {
+  saveBtn.addEventListener('click', () => {
+    const productId = saveBtn.dataset.productId;
+
+    const container = document.querySelector(`.js-cart-item-container-${productId}`);
+    container.classList.remove('is-editing-quantity');
   });
 });
 
